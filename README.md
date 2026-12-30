@@ -2,7 +2,7 @@
 
 ![Display TrueScale: true 2x HiDPI Retina scaling, brightness and RGB colour for external monitors on Apple Silicon Macs](docs/hero.png)
 
-**True 2x HiDPI (Retina) scaling, brightness control and RGB colour output for any external monitor on Apple Silicon Macs — 1080p, 1440p, 4K, ultrawide and budget displays — from the menu bar, with no virtual display and no driver.**
+**True 2x HiDPI (Retina) scaling, brightness control and RGB colour output for any external monitor on Apple Silicon Macs, M1 through M6 — 1080p, 1440p, 4K, ultrawide and budget displays — from the menu bar, with no virtual display and no driver.**
 
 Display TrueScale is a free, open-source macOS menu bar app. It shows every display mode the system has for each monitor, including the HiDPI resolutions System Settings hides, and switches to them in one click. It also adds a brightness slider for external displays and lets you switch the cable signal between RGB and YCbCr.
 
@@ -26,8 +26,8 @@ Display TrueScale reads the full mode list for every connected display and lets 
 
 ## Requirements
 
-- An Apple Silicon Mac (M1 or later). Intel Macs are not supported.
-- macOS 13 Ventura or later. Developed and tested on macOS 27.
+- Any Apple Silicon Mac: M1, M2, M3, M4, M5, M6 and their Pro, Max and Ultra versions. Developed on an M4 Pro. Intel Macs are not supported.
+- macOS 13 Ventura or later. Developed and tested on macOS 27 Golden Gate.
 
 ## Install
 
@@ -83,7 +83,7 @@ These are private macOS interfaces. That has consequences:
 
 ## FAQ
 
-**How do I get 2560 × 1440 HiDPI on a 1440p monitor with an M1, M2, M3 or M4 Mac?**
+**How do I get 2560 × 1440 HiDPI on a 1440p monitor with an Apple Silicon Mac (M1 to M6)?**
 Open the Resolution pop-up for that monitor and pick 2560 × 1440 under "Extra modes hidden by macOS". If it is not listed, macOS has not created that mode for your monitor; see "How it works".
 
 **Does it work with a 4K monitor?**

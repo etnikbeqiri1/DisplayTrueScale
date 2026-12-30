@@ -19,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var pendingWork: DispatchWorkItem?
     private var awaitingRestore = Set<CGDirectDisplayID>()
     private var rediscoverBrightness = false
+    private var reconnected = Set<CGDirectDisplayID>()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusController = StatusController(store: store)
@@ -31,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NotificationCenter.default.addObserver(forName: .displayReconfigured, object: nil, queue: .main) { [weak self] note in
             guard let self else { return }
             if let added = note.userInfo?["added"] as? CGDirectDisplayID {
-                self.store.displayReconnected(added)
+                self.reconnected.insert(added)
                 self.awaitingRestore.insert(added)
                 self.rediscoverBrightness = true
             }
@@ -66,6 +67,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         brightness.reapplySoftware()
         restoreSavedModes(attempt: 1)
         store.refresh()
+        reconnected.forEach(store.displayReconnected)
+        reconnected.removeAll()
     }
 
     private func handleRemoteRequest(_ request: [AnyHashable: Any]) {

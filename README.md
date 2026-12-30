@@ -80,7 +80,7 @@ These are private macOS interfaces. That has consequences:
 - The app cannot be distributed on the Mac App Store.
 - A macOS update can change these interfaces and break a feature until the app is updated.
 - Which modes exist is decided by macOS. **Unlock 2x modes** asks for more by writing a display override file in `/Library/Displays/Contents/Resources/Overrides`, which macOS reads when the display connects. macOS can still refuse a mode, for example one too large for the Mac's display pipeline, such as true 2x of a 4K panel.
-- The unlock has been tested on one 2560 × 1440 monitor on an M4 Pro running macOS 27. Reports from other monitors are welcome.
+- The unlock has been tested on a 2560 × 1440 monitor and a 4K Samsung M8, on an M4 Pro running macOS 27. On the 4K screen it added HiDPI steps such as 3072 × 1728 and 2880 × 1620; true 2x of 4K was not created. Reports from other monitors are welcome.
 
 ## FAQ
 

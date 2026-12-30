@@ -12,6 +12,7 @@ private enum Metrics {
 
 struct PanelView: View {
     @ObservedObject var store: DisplayStore
+    var expandsAdvanced = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.cardSpacing) {
@@ -22,7 +23,7 @@ struct PanelView: View {
                     .padding(.vertical, 24)
             }
             ForEach(store.displays, id: \.key) { display in
-                DisplayCard(store: store, display: display)
+                DisplayCard(store: store, display: display, expandsAdvanced: expandsAdvanced)
             }
             footer
         }
@@ -68,7 +69,13 @@ struct PanelView: View {
 private struct DisplayCard: View {
     @ObservedObject var store: DisplayStore
     let display: Display
-    @State private var showsAdvanced = false
+    @State private var showsAdvanced: Bool
+
+    init(store: DisplayStore, display: Display, expandsAdvanced: Bool) {
+        self.store = store
+        self.display = display
+        _showsAdvanced = State(initialValue: expandsAdvanced)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.rowSpacing) {

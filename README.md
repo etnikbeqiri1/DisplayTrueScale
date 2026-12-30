@@ -1,5 +1,7 @@
 # Display TrueScale
 
+![Display TrueScale: true 2x HiDPI Retina scaling, brightness and RGB colour for external monitors on Apple Silicon Macs](docs/hero.png)
+
 **True 2x HiDPI (Retina) scaling, brightness control and RGB colour output for external monitors on Apple Silicon Macs — from the menu bar, with no virtual display and no driver.**
 
 Display TrueScale is a free, open-source macOS menu bar app. It unlocks the sharp HiDPI resolutions macOS hides on 1440p and other non-4K monitors, adds a brightness slider for external displays, and lets you switch the cable signal between RGB and YCbCr.
@@ -51,6 +53,8 @@ Click the display icon in the menu bar. Each connected display has a card with:
 - a **Refresh rate** pop-up,
 - a **Restore this mode on reconnect** switch,
 - an **Advanced** section with the colour format.
+
+<img src="docs/panel-advanced.png" width="340" alt="Display TrueScale panel with resolution, refresh rate, brightness and colour format for each display">
 
 ### Command line
 

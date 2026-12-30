@@ -150,6 +150,24 @@ let arguments = CommandLine.arguments.dropFirst()
 
 if arguments.contains("--remember-current") {
     rememberCurrentModes()
+} else if let index = arguments.firstIndex(of: "--render-panel") {
+    guard let path = arguments.dropFirst(index - arguments.startIndex + 1).first else { exit(64) }
+    let preferences = Preferences()
+    let store = DisplayStore(preferences: preferences, brightness: BrightnessController(preferences: preferences))
+    let app = NSApplication.shared
+    app.setActivationPolicy(.accessory)
+    store.refresh()
+    DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+        store.refresh()
+        do {
+            try PanelSnapshot.write(to: URL(fileURLWithPath: path), store: store, expandsAdvanced: arguments.contains("--expanded"))
+            exit(0)
+        } catch {
+            print("could not render the panel")
+            exit(1)
+        }
+    }
+    app.run()
 } else if arguments.contains("--enable-login") {
     do {
         try LoginItem.setEnabled(true)

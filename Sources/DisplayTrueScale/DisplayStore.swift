@@ -20,6 +20,7 @@ final class DisplayStore: ObservableObject {
     @Published private(set) var restores: [String: Bool] = [:]
     @Published private(set) var opensAtLogin = LoginItem.isEnabled
     @Published private(set) var awaitingReconnect: Set<String> = []
+    @Published private(set) var update: AvailableUpdate?
     @Published private(set) var loginFailure: String?
 
     var onNeedsAttention: (() -> Void)?
@@ -62,6 +63,13 @@ final class DisplayStore: ObservableObject {
     func displayReconnected(_ id: CGDirectDisplayID) {
         guard let display = displays.first(where: { $0.id == id }) else { return }
         awaitingReconnect.remove(display.key)
+    }
+
+    func checkForUpdate() {
+        UpdateChecker.fetchAvailableUpdate { [weak self] result in
+            guard case .success(let update) = result else { return }
+            DispatchQueue.main.async { self?.update = update }
+        }
     }
 
     func setOpensAtLogin(_ enabled: Bool) {

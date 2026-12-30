@@ -11,6 +11,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private static let launchDelay = 4.0
     private static let retryDelay = 2.0
     private static let restoreAttempts = 8
+    private static let updateCheckDelay = 15.0
+    private static let updateCheckInterval = 24.0 * 60 * 60
 
     private let preferences = Preferences()
     private lazy var brightness = BrightnessController(preferences: preferences)
@@ -23,6 +25,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusController = StatusController(store: store)
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.updateCheckDelay) { [weak self] in
+            self?.store.checkForUpdate()
+        }
+        Timer.scheduledTimer(withTimeInterval: Self.updateCheckInterval, repeats: true) { [weak self] _ in
+            self?.store.checkForUpdate()
+        }
         LoginItem.repairIfMoved()
 
         DistributedNotificationCenter.default().addObserver(forName: .remoteModeRequest, object: nil, queue: .main) { [weak self] note in
@@ -175,6 +183,17 @@ if arguments.contains("--remember-current") {
         }
     }
     app.run()
+} else if arguments.contains("--check-update") {
+    let done = DispatchSemaphore(value: 0)
+    UpdateChecker.fetchAvailableUpdate { result in
+        switch result {
+        case .success(let update?): print("version \(update.version) is available: \(update.page.absoluteString)")
+        case .success(nil): print("version \(UpdateChecker.currentVersion) is up to date, or no release is published")
+        case .failure(let error): print("update check failed: \(error.localizedDescription)")
+        }
+        done.signal()
+    }
+    done.wait()
 } else if arguments.contains("--enable-login") {
     do {
         try LoginItem.setEnabled(true)

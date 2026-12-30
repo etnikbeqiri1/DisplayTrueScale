@@ -23,6 +23,7 @@ Display TrueScale reads the full mode list for every connected display and lets 
 - **Restore on reconnect** — your chosen mode is applied again when the monitor is plugged in or the Mac starts.
 - **Safe switching** — a hidden mode or colour format reverts by itself after 15 seconds unless you confirm it.
 - **Works with any monitor** — nothing is hard-coded per model; every connected display gets its own card.
+- **Update notice** — the panel tells you when a newer release is on GitHub. The app asks `api.github.com` for the latest release once a day and sends nothing else.
 - **Command line** — list modes and switch them from scripts.
 
 ## Requirements

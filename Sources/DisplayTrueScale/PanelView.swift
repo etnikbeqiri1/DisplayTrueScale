@@ -32,8 +32,27 @@ struct PanelView: View {
     }
 
     private var footer: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
+            if let update = store.update {
+                HStack(spacing: 8) {
+                    Image(systemName: "arrow.down.circle.fill")
+                        .foregroundStyle(.tint)
+                    Text("Version \(update.version) is available")
+                        .font(.callout)
+                    Spacer(minLength: 0)
+                    Button("Download") { NSWorkspace.shared.open(update.page) }
+                        .controlSize(.small)
+                }
+                .padding(10)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(Color.accentColor.opacity(0.16))
+                )
+            }
             footerControls
+            Text("Version \(UpdateChecker.currentVersion)")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
             if let failure = store.loginFailure {
                 Text(failure)
                     .font(.caption)

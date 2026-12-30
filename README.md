@@ -16,6 +16,7 @@ Display TrueScale reads the full mode list for every connected display and lets 
 
 - **Every mode, on every display** — the complete HiDPI and standard resolution list for each monitor, with the refresh rate you want (60, 120, 144 Hz and so on). It works the same for 4K, 1440p, 1080p and ultrawide screens.
 - **Hidden HiDPI modes** — pick resolutions System Settings does not offer, such as 2560 × 1440 HiDPI on a 1440p monitor.
+- **Unlock 2x modes** — if macOS has not created a true 2x mode for your monitor, one button asks it to. The app writes a display override for that monitor model; it needs an administrator password once and a reconnect of the display, and **Remove** puts back whatever was there before.
 - **No virtual display** — it selects real display modes, so there is no mirroring, no dummy screen and no added lag.
 - **Brightness for external monitors** — a slider that drives the monitor's real backlight over DDC/CI. Displays that ignore DDC are dimmed in software instead, and the built-in display uses its native brightness.
 - **Colour format** — switch between RGB and YCbCr, full and limited range, and bit depth. Useful when a monitor is detected as a TV and text looks soft or colours look washed out.
@@ -55,7 +56,7 @@ Click the display icon in the menu bar. Each connected display has a card with:
 - a **Resolution** pop-up, where modes macOS hides are listed under "Extra modes hidden by macOS",
 - a **Refresh rate** pop-up,
 - a **Restore this mode on reconnect** switch,
-- an **Advanced** section with the colour format.
+- an **Advanced** section with **Unlock 2x modes** and the colour format.
 
 <img src="docs/panel-advanced.png" width="340" alt="Display TrueScale panel with resolution, refresh rate, brightness and colour format for each display">
 
@@ -78,13 +79,13 @@ These are private macOS interfaces. That has consequences:
 
 - The app cannot be distributed on the Mac App Store.
 - A macOS update can change these interfaces and break a feature until the app is updated.
-- Which hidden modes exist is decided by macOS and the monitor, not by the app. If a mode is not in the list, the system has not created it.
-- The app does not create new modes. Some monitors only get a true 2x mode of their native resolution after a display override file asks macOS for it; the app does not write that file yet.
+- Which modes exist is decided by macOS. **Unlock 2x modes** asks for more by writing a display override file in `/Library/Displays/Contents/Resources/Overrides`, which macOS reads when the display connects. macOS can still refuse a mode, for example one too large for the Mac's display pipeline, such as true 2x of a 4K panel.
+- The unlock has been tested on one 2560 × 1440 monitor on an M4 Pro running macOS 27. Reports from other monitors are welcome.
 
 ## FAQ
 
 **How do I get 2560 × 1440 HiDPI on a 1440p monitor with an Apple Silicon Mac (M1 to M6)?**
-Open the Resolution pop-up for that monitor and pick 2560 × 1440 under "Extra modes hidden by macOS". If it is not listed, macOS has not created that mode for your monitor; see "How it works".
+Open the Resolution pop-up for that monitor and pick 2560 × 1440 under "Extra modes hidden by macOS". If it is not listed, open Advanced, click **Unlock…**, enter your password, then unplug and replug the monitor.
 
 **Does it work with a 4K monitor?**
 Yes. Every display gets the full list of HiDPI and standard modes, brightness and colour format, whatever its resolution.

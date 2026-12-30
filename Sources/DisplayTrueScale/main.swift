@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NotificationCenter.default.addObserver(forName: .displayReconfigured, object: nil, queue: .main) { [weak self] note in
             guard let self else { return }
             if let added = note.userInfo?["added"] as? CGDirectDisplayID {
+                self.store.displayReconnected(added)
                 self.awaitingRestore.insert(added)
                 self.rediscoverBrightness = true
             }
@@ -121,6 +122,9 @@ func rememberCurrentModes() {
 func printModes() {
     for display in DisplayCatalog.onlineDisplays() {
         print("\(display.name) [\(display.key)]")
+        if let unlock = display.modeUnlock {
+            print("  2x modes: \(unlock.isInstalled ? "unlocked" : "not unlocked") for native \(unlock.nativeWidth) × \(unlock.nativeHeight)")
+        }
         for format in display.colorFormats {
             print("  color format: \(format.title)\(format == display.currentColorFormat ? "  (current)" : "")")
         }

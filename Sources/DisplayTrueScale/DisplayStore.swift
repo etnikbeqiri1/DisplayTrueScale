@@ -19,6 +19,7 @@ final class DisplayStore: ObservableObject {
     @Published private(set) var failures: [String: String] = [:]
     @Published private(set) var restores: [String: Bool] = [:]
     @Published private(set) var opensAtLogin = LoginItem.isEnabled
+    @Published private(set) var awaitingReconnect: Set<String> = []
     @Published private(set) var loginFailure: String?
 
     var onNeedsAttention: (() -> Void)?
@@ -38,6 +39,29 @@ final class DisplayStore: ObservableObject {
         brightness.sync(with: displays, rediscover: false)
         restores = Dictionary(uniqueKeysWithValues: displays.map { ($0.key, preferences.reappliesOnConnect($0.key)) })
         refreshBrightness()
+    }
+
+    func setModesUnlocked(_ unlocked: Bool, on display: Display) {
+        guard let unlock = display.modeUnlock else { return }
+        failures[display.key] = nil
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let outcome = Result { unlocked ? try unlock.install() : try unlock.remove() }
+            DispatchQueue.main.async {
+                guard let self else { return }
+                switch outcome {
+                case .success:
+                    self.awaitingReconnect.insert(display.key)
+                case .failure(let error):
+                    self.failures[display.key] = error.localizedDescription
+                }
+                self.refresh()
+            }
+        }
+    }
+
+    func displayReconnected(_ id: CGDirectDisplayID) {
+        guard let display = displays.first(where: { $0.id == id }) else { return }
+        awaitingReconnect.remove(display.key)
     }
 
     func setOpensAtLogin(_ enabled: Bool) {

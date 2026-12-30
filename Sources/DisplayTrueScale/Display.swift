@@ -7,12 +7,21 @@ struct Display {
     let name: String
     let isBuiltin: Bool
     let isMain: Bool
+    let vendor: UInt32
+    let model: UInt32
     let modes: [DisplayMode]
     let currentModeNumber: Int32
     let colorFormats: [ColorFormat]
     let currentColorFormat: ColorFormat?
 
     private static let aspectTolerance = 0.02
+
+    var modeUnlock: DisplayOverride? {
+        let native = modes.filter(\.isNative).map(\.signature)
+        let candidates = native.isEmpty ? modes.filter { !$0.resolution.isHiDPI && !$0.isUnlisted }.map(\.signature) : native
+        guard !isBuiltin, let panel = candidates.max(by: { $0.pixelWidth * $0.pixelHeight < $1.pixelWidth * $1.pixelHeight }) else { return nil }
+        return DisplayOverride(vendor: vendor, product: model, nativeWidth: panel.pixelWidth, nativeHeight: panel.pixelHeight)
+    }
 
     var currentMode: DisplayMode? {
         modes.first { $0.number == currentModeNumber }
@@ -89,6 +98,8 @@ enum DisplayCatalog {
                 name: name(of: id),
                 isBuiltin: CGDisplayIsBuiltin(id) != 0,
                 isMain: CGDisplayIsMain(id) != 0,
+                vendor: CGDisplayVendorNumber(id),
+                model: CGDisplayModelNumber(id),
                 modes: modes(of: id),
                 currentModeNumber: currentMode,
                 colorFormats: formats.all,

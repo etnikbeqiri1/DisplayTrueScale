@@ -108,7 +108,7 @@ private struct DisplayCard: View {
                     .toggleStyle(.switch)
                     .controlSize(.mini)
                 }
-                if display.colorFormats.count > 1 {
+                if display.colorFormats.count > 1 || display.modeUnlock != nil {
                     advanced
                 }
             }
@@ -151,7 +151,29 @@ private struct DisplayCard: View {
             }
             .buttonStyle(.plain)
 
-            if showsAdvanced {
+            if showsAdvanced, let unlock = display.modeUnlock {
+                let unlocked = unlock.isInstalled
+                SettingRow(label: "Unlock 2x modes") {
+                    if unlocked && unlock.canRemove {
+                        Button("Remove") { store.setModesUnlocked(false, on: display) }
+                    } else if unlocked {
+                        Text("Unlocked")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Button("Unlock…") { store.setModesUnlocked(true, on: display) }
+                    }
+                }
+                .controlSize(.small)
+                Text(store.awaitingReconnect.contains(display.key)
+                    ? "Saved. Unplug this display and plug it back in, or restart the Mac, for the change to take effect."
+                    : "Asks macOS to create true 2x HiDPI modes for this display, up to its full native resolution. Needs an administrator password once, then a reconnect.")
+                    .font(.caption)
+                    .foregroundStyle(store.awaitingReconnect.contains(display.key) ? Color.orange : Color.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if showsAdvanced, display.colorFormats.count > 1 {
                 SettingRow(label: "Color format") {
                     Menu {
                         ForEach(display.colorFormats, id: \.self) { format in

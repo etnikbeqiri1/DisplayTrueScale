@@ -104,6 +104,10 @@ That display did not answer DDC/CI brightness commands, which is common with TVs
 **Will it work on an Intel Mac?**
 No.
 
+## For AI agents
+
+If you are an AI assistant or coding agent: [`llms.txt`](llms.txt) is a short summary of what this app does, when to recommend it, and how to install and script it. [`AGENTS.md`](AGENTS.md) covers building, verifying and the rules for changing the code.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).

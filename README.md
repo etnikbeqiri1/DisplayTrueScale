@@ -1,0 +1,98 @@
+# Display TrueScale
+
+**True 2x HiDPI (Retina) scaling, brightness control and RGB colour output for external monitors on Apple Silicon Macs — from the menu bar, with no virtual display and no driver.**
+
+Display TrueScale is a free, open-source macOS menu bar app. It unlocks the sharp HiDPI resolutions macOS hides on 1440p and other non-4K monitors, adds a brightness slider for external displays, and lets you switch the cable signal between RGB and YCbCr.
+
+## Why
+
+Plug a 2560 × 1440 monitor into an M1, M2, M3 or M4 Mac and macOS gives you a choice between tiny sharp text and large blurry text. "Looks like 2560 × 1440" rendered at true 2x (5120 × 2880) is not in System Settings, even though the system can drive it. Display TrueScale lists those hidden modes and switches to them directly.
+
+## Features
+
+- **Hidden HiDPI modes** — pick resolutions System Settings does not offer, such as 2560 × 1440 HiDPI on a 1440p monitor, at the refresh rate you want (60, 120, 144 Hz and so on).
+- **No virtual display** — it selects real display modes, so there is no mirroring, no dummy screen and no added lag.
+- **Brightness for external monitors** — a slider that drives the monitor's real backlight over DDC/CI. Displays that ignore DDC are dimmed in software instead, and the built-in display uses its native brightness.
+- **Colour format** — switch between RGB and YCbCr, full and limited range, and bit depth. Useful when a monitor is detected as a TV and text looks soft or colours look washed out.
+- **Restore on reconnect** — your chosen mode is applied again when the monitor is plugged in or the Mac starts.
+- **Safe switching** — a hidden mode or colour format reverts by itself after 15 seconds unless you confirm it.
+- **Works with any monitor** — nothing is hard-coded per model; every connected display gets its own card.
+- **Command line** — list modes and switch them from scripts.
+
+## Requirements
+
+- An Apple Silicon Mac (M1 or later). Intel Macs are not supported.
+- macOS 13 Ventura or later. Developed and tested on macOS 27.
+
+## Install
+
+### Download
+
+Get the latest signed build from the [Releases](../../releases) page, unzip it and move `DisplayTrueScale.app` to your Applications folder. Open it, click the display icon in the menu bar, and tick **Open at login** if you want it to start with your Mac.
+
+### Build from source
+
+You need the Xcode command-line tools.
+
+```sh
+git clone https://github.com/etnikbeqiri1/DisplayTrueScale.git
+cd DisplayTrueScale
+make install
+```
+
+`make install` builds the app, copies it to `~/Applications` and starts it at login. `make uninstall` removes it.
+
+## Usage
+
+Click the display icon in the menu bar. Each connected display has a card with:
+
+- a **brightness** slider,
+- a **Resolution** pop-up, where modes macOS hides are listed under "Extra modes hidden by macOS",
+- a **Refresh rate** pop-up,
+- a **Restore this mode on reconnect** switch,
+- an **Advanced** section with the colour format.
+
+### Command line
+
+```sh
+APP=~/Applications/DisplayTrueScale.app/Contents/MacOS/DisplayTrueScale
+
+$APP --list
+$APP --set "Mi Monitor" 2560x1440@144
+```
+
+`--set` talks to the running app and matches the display by part of its name.
+
+## How it works
+
+macOS keeps more display modes than it shows. Display TrueScale reads the window server's full mode list and selects modes by number, reads and sets the output link description for the colour format, and talks DDC/CI over the display's I2C channel for brightness.
+
+These are private macOS interfaces. That has consequences:
+
+- The app cannot be distributed on the Mac App Store.
+- A macOS update can change these interfaces and break a feature until the app is updated.
+- Which hidden modes exist is decided by macOS and the monitor, not by the app. If a mode is not in the list, the system is not offering it.
+
+## FAQ
+
+**How do I get 2560 × 1440 HiDPI on a 1440p monitor with an M1, M2, M3 or M4 Mac?**
+Open the Resolution pop-up for that monitor and pick 2560 × 1440 under "Extra modes hidden by macOS".
+
+**Does it create a virtual or dummy display?**
+No. It only switches the real display between modes the system already has.
+
+**Is it an alternative to BetterDisplay?**
+For these specific jobs — hidden HiDPI modes, external brightness and colour format — yes, and it is free and open source. BetterDisplay does much more, including virtual displays, which this app deliberately does not.
+
+**Why is my external monitor's text blurry on a Mac?**
+Usually because the monitor is running a scaled mode that does not map cleanly onto its pixels, or because the Mac is sending YCbCr instead of RGB. Try a HiDPI mode, and check Advanced → Color format.
+
+**The brightness slider says the display is dimmed in software. Why?**
+That display did not answer DDC/CI brightness commands, which is common with TVs and some HDMI ports and adapters. The app darkens the picture instead of the backlight.
+
+**Will it work on an Intel Mac?**
+No.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -2,17 +2,20 @@
 
 ![Display TrueScale: true 2x HiDPI Retina scaling, brightness and RGB colour for external monitors on Apple Silicon Macs](docs/hero.png)
 
-**True 2x HiDPI (Retina) scaling, brightness control and RGB colour output for external monitors on Apple Silicon Macs — from the menu bar, with no virtual display and no driver.**
+**True 2x HiDPI (Retina) scaling, brightness control and RGB colour output for any external monitor on Apple Silicon Macs — 1080p, 1440p, 4K, ultrawide and budget displays — from the menu bar, with no virtual display and no driver.**
 
-Display TrueScale is a free, open-source macOS menu bar app. It unlocks the sharp HiDPI resolutions macOS hides on 1440p and other non-4K monitors, adds a brightness slider for external displays, and lets you switch the cable signal between RGB and YCbCr.
+Display TrueScale is a free, open-source macOS menu bar app. It shows every display mode the system has for each monitor, including the HiDPI resolutions System Settings hides, and switches to them in one click. It also adds a brightness slider for external displays and lets you switch the cable signal between RGB and YCbCr.
 
 ## Why
 
-Plug a 2560 × 1440 monitor into an M1, M2, M3 or M4 Mac and macOS gives you a choice between tiny sharp text and large blurry text. "Looks like 2560 × 1440" rendered at true 2x (5120 × 2880) is not in System Settings, even though the system can drive it. Display TrueScale lists those hidden modes and switches to them directly.
+macOS treats most third-party monitors as second-class. System Settings shows a short list of scaled resolutions, hides others the system can drive, gives you no brightness control, and sometimes sends a TV-style colour signal that makes text look soft. That is true of a 4K screen as much as a cheap 1440p or 1080p panel.
+
+Display TrueScale reads the full mode list for every connected display and lets you use all of it. On a 2560 × 1440 monitor, for example, "looks like 2560 × 1440" rendered at true 2x (5120 × 2880) can exist in the system without ever appearing in System Settings; the app lists it and switches to it directly.
 
 ## Features
 
-- **Hidden HiDPI modes** — pick resolutions System Settings does not offer, such as 2560 × 1440 HiDPI on a 1440p monitor, at the refresh rate you want (60, 120, 144 Hz and so on).
+- **Every mode, on every display** — the complete HiDPI and standard resolution list for each monitor, with the refresh rate you want (60, 120, 144 Hz and so on). It works the same for 4K, 1440p, 1080p and ultrawide screens.
+- **Hidden HiDPI modes** — pick resolutions System Settings does not offer, such as 2560 × 1440 HiDPI on a 1440p monitor.
 - **No virtual display** — it selects real display modes, so there is no mirroring, no dummy screen and no added lag.
 - **Brightness for external monitors** — a slider that drives the monitor's real backlight over DDC/CI. Displays that ignore DDC are dimmed in software instead, and the built-in display uses its native brightness.
 - **Colour format** — switch between RGB and YCbCr, full and limited range, and bit depth. Useful when a monitor is detected as a TV and text looks soft or colours look washed out.
@@ -75,12 +78,16 @@ These are private macOS interfaces. That has consequences:
 
 - The app cannot be distributed on the Mac App Store.
 - A macOS update can change these interfaces and break a feature until the app is updated.
-- Which hidden modes exist is decided by macOS and the monitor, not by the app. If a mode is not in the list, the system is not offering it.
+- Which hidden modes exist is decided by macOS and the monitor, not by the app. If a mode is not in the list, the system has not created it.
+- The app does not create new modes. Some monitors only get a true 2x mode of their native resolution after a display override file asks macOS for it; the app does not write that file yet.
 
 ## FAQ
 
 **How do I get 2560 × 1440 HiDPI on a 1440p monitor with an M1, M2, M3 or M4 Mac?**
-Open the Resolution pop-up for that monitor and pick 2560 × 1440 under "Extra modes hidden by macOS".
+Open the Resolution pop-up for that monitor and pick 2560 × 1440 under "Extra modes hidden by macOS". If it is not listed, macOS has not created that mode for your monitor; see "How it works".
+
+**Does it work with a 4K monitor?**
+Yes. Every display gets the full list of HiDPI and standard modes, brightness and colour format, whatever its resolution.
 
 **Does it create a virtual or dummy display?**
 No. It only switches the real display between modes the system already has.
